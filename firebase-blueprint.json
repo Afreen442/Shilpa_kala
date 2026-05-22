@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "Artist": {
+      "title": "Artist",
+      "description": "A traditional sculptor or wood carver.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "bio": { "type": "string" },
+        "specialty": { "type": "string" },
+        "location": { "type": "string" },
+        "profileImageUrl": { "type": "string", "format": "uri" },
+        "legacyStory": { "type": "string" }
+      },
+      "required": ["name", "bio", "specialty"]
+    },
+    "Artwork": {
+      "title": "Artwork",
+      "description": "A sculpture or wood carving piece.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "artistId": { "type": "string" },
+        "type": { "type": "string", "enum": ["Stone Carving", "Wood Carving", "Temple Sculpture", "Modern Sculpture"] },
+        "material": { "type": "string" },
+        "style": { "type": "string" },
+        "mainImageUrl": { "type": "string", "format": "uri" },
+        "wipImages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": { "type": "string", "format": "uri" },
+              "stage": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "priceInquiry": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "artistId", "mainImageUrl"]
+    },
+    "HeritageStory": {
+      "title": "Heritage Story",
+      "description": "Educational content about Indian sculpture traditions.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "coverImageUrl": { "type": "string", "format": "uri" },
+        "category": { "type": "string" }
+      },
+      "required": ["title", "content"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A buyer inquiry for a sculpture.",
+      "type": "object",
+      "properties": {
+        "artworkId": { "type": "string" },
+        "artistId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["artworkId", "artistId", "userId"]
+    }
+  },
+  "firestore": {
+    "artists": {
+      "schema": "Artist",
+      "description": "Traditional artisans profile"
+    },
+    "artworks": {
+      "schema": "Artwork",
+      "description": "Sculpture gallery items"
+    },
+    "heritageStories": {
+      "schema": "HeritageStory",
+      "description": "Cultural education modules"
+    },
+    "inquiries": {
+      "schema": "Inquiry",
+      "description": "Buyer inquiries via platform"
+    },
+    "users": {
+        "schema": {
+            "type": "object",
+            "properties": {
+                "favorites": { "type": "array", "items": { "type": "string" } }
+            }
+        },
+        "description": "User specific data like favorites"
+    }
+  }
+}
